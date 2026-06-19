@@ -40,8 +40,11 @@ const projectConfig = {
   database_type: "postgres",
   store_cors: process.env.STORE_CORS || "http://localhost:3000",
   admin_cors: process.env.ADMIN_CORS || "http://localhost:7001",
-  redis_url: REDIS_URL,
 };
+
+if (process.env.REDIS_URL) {
+  projectConfig.redis_url = process.env.REDIS_URL;
+}
 
 module.exports = {
   projectConfig,
