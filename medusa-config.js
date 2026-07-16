@@ -40,6 +40,10 @@ const projectConfig = {
   database_type: "postgres",
   store_cors: process.env.STORE_CORS || "http://localhost:3000",
   admin_cors: process.env.ADMIN_CORS || "http://localhost:7001",
+  database_extra:
+    DATABASE_URL.includes("localhost") || DATABASE_URL.includes("127.0.0.1")
+      ? {}
+      : { ssl: { rejectUnauthorized: false } },
 };
 
 if (process.env.REDIS_URL) {
