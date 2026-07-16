@@ -24,6 +24,10 @@ try {
 const DATABASE_URL =
   process.env.DATABASE_URL || "postgres://localhost/medusa-store";
 
+if (DATABASE_URL && !DATABASE_URL.includes("localhost") && !DATABASE_URL.includes("127.0.0.1")) {
+  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+}
+
 // Redis URL for event queues (required in production)
 const REDIS_URL = process.env.REDIS_URL || "redis://localhost:6379";
 
