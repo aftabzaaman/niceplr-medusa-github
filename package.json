@@ -19,6 +19,8 @@
     "body-parser": "^1.19.0",
     "cors": "^2.8.5",
     "express": "^4.17.1",
+    "medusa-fulfillment-manual": "^1.1.41",
+    "medusa-payment-manual": "^1.0.25",
     "typeorm": "^0.3.16"
   },
   "devDependencies": {
