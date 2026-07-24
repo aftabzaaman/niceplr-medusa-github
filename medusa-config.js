@@ -37,6 +37,17 @@ const plugins = [
   // Add Stripe or other payment plugins here
 ];
 
+// Enable Medusa Admin plugin only in development/local mode
+if (process.env.NODE_ENV !== "production") {
+  plugins.push({
+    resolve: "@medusajs/admin",
+    /** @type {import('@medusajs/admin').PluginOptions} */
+    options: {
+      autoRebuild: true,
+    },
+  });
+}
+
 const projectConfig = {
   jwtSecret: process.env.JWT_SECRET || "super_secret_jwt",
   cookieSecret: process.env.COOKIE_SECRET || "super_secret_cookie",
